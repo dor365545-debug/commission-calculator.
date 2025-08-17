@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מחשבון עמלות</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .calculator {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 400px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background: #28a745;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #218838;
+    }
+    h2 {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>מחשבון עמלות</h2>
+    <label>סכום עסקה (₪):</label>
+    <input type="number" id="amount" placeholder="הכנס סכום">
+
+    <label>עמלה (%):</label>
+    <input type="number" id="commission" placeholder="לדוגמה: 5">
+
+    <button onclick="calculate()">חשב</button>
+
+    <h3 id="result"></h3>
+  </div>
+
+  <script>
+    function calculate() {
+      const amount = parseFloat(document.getElementById('amount').value);
+      const commission = parseFloat(document.getElementById('commission').value);
+      if (isNaN(amount) || isNaN(commission)) {
+        document.getElementById('result').innerText = "אנא מלא את כל השדות";
+        return;
+      }
+      const fee = (amount * commission / 100).toFixed(2);
+      const total = (amount - fee).toFixed(2);
+      document.getElementById('result').innerText = 
+        `עמלה: ₪${fee} | נטו אחרי עמלה: ₪${total}`;
+    }
+  </script>
+</body>
+</html>
